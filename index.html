@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ចុះឈ្មោះវគ្គសិក្សា Mini App</title>
+    <!-- Tailwind CSS សម្រាប់រចនា -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js សម្រាប់គូរក្រាប -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Kantumruy Pro', sans-serif; background-color: #f3f4f6; }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">ទម្រង់ចុះឈ្មោះវគ្គសិក្សាបង្កើត Mini App</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- ផ្នែកទី១៖ ទម្រង់ចុះឈ្មោះ (Form) -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4 border-b pb-2">ព័ត៌មានសិក្ខាកាម</h2>
+                <form id="registrationForm" class="space-y-4">
+                    
+                    <!-- ព័ត៌មានផ្ទាល់ខ្លួន -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">ឈ្មោះពេញ</label>
+                            <input type="text" id="fullName" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2 focus:border-blue-500 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Telegram Username</label>
+                            <input type="text" id="telegram" placeholder="@username" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2 focus:border-blue-500 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- បញ្ជីផ្ទៀងផ្ទាត់ (Checklist) -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">១. ប្រភេទកុំព្យូទ័រដែលកំពុងប្រើ</label>
+                        <select id="osType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2">
+                            <option value="Windows">Windows</option>
+                            <option value="macOS">macOS (MacBook)</option>
+                            <option value="Linux">Linux</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">២. បទពិសោធន៍សរសេរកូដ (Coding)</label>
+                        <select id="codingLevel" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2">
+                            <option value="None">មិនធ្លាប់សោះ</option>
+                            <option value="Basic">កម្រិតមូលដ្ឋាន</option>
+                            <option value="Intermediate">កម្រិតមធ្យម</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">៣. កម្រិតយល់ដឹងពី AI</label>
+                            <select id="aiLevel" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2">
+                                <option value="Beginner">ដំបូង (Beginner)</option>
+                                <option value="Intermediate">មធ្យម (Intermediate)</option>
+                                <option value="Advanced">ខ្ពស់ (Advanced)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">៤. កម្រិតយល់ដឹងពី GitHub & Vercel</label>
+                            <select id="gitLevel" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2">
+                                <option value="Beginner">មិនធ្លាប់ប្រើសោះ</option>
+                                <option value="Intermediate">ធ្លាប់ប្រើខ្លះៗ</option>
+                                <option value="Advanced">ប្រើស្ទាត់ជំនាញ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">៥. តើធ្លាប់ប្រើ AI ណាខ្លះ? (អាចជ្រើសរើសបានច្រើន)</label>
+                        <div class="flex space-x-4">
+                            <label class="inline-flex items-center"><input type="checkbox" name="aiTools" value="ChatGPT" class="rounded border-gray-300 text-blue-600 shadow-sm"><span class="ml-2">ChatGPT</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" name="aiTools" value="Gemini" class="rounded border-gray-300 text-blue-600 shadow-sm"><span class="ml-2">Gemini</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" name="aiTools" value="Claude" class="rounded border-gray-300 text-blue-600 shadow-sm"><span class="ml-2">Claude</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" name="aiTools" value="Copilot" class="rounded border-gray-300 text-blue-600 shadow-sm"><span class="ml-2">Copilot</span></label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 transition duration-200">
+                        ចុះឈ្មោះបញ្ជូនទិន្នន័យ
+                    </button>
+                </form>
+            </div>
+
+            <!-- ផ្នែកទី២៖ របាយការណ៍ (Dashboard/Chart) -->
+            <div class="bg-white p-6 rounded-lg shadow-md flex flex-col">
+                <h2 class="text-xl font-semibold mb-4 border-b pb-2">របាយការណ៍កម្រិតយល់ដឹង (Mock Data)</h2>
+                <div class="flex-grow flex items-center justify-center">
+                    <canvas id="knowledgeChart"></canvas>
+                </div>
+                <p class="text-sm text-gray-500 mt-4 text-center">ទិន្នន័យនេះជាទិន្នន័យសាកល្បង ដើម្បីបង្ហាញពីរបៀបដែល Chart ដំណើរការ។</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ១. ការរៀបចំភ្ជាប់ទៅកាន់ Supabase (ត្រៀមរួចជាស្រេច)
+        // ==========================================
+        
+        // សិក្ខាកាមត្រូវជំនួស URL និង KEY របស់ពួកគេនៅទីនេះ
+        const SUPABASE_URL = 'https://your-project-id.supabase.co';
+        const SUPABASE_ANON_KEY = 'your-anon-key';
+        
+        // បង្កើត Supabase Client (បិទ Comment សិន ព្រោះអត់ទាន់មាន Key ពិតប្រាកដ)
+        // const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ==========================================
+        // ២. ការចាប់យកទិន្នន័យពី Form
+        // ==========================================
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault(); // ការពារកុំឲ្យ Page Refresh
+
+            // ប្រមូលទិន្នន័យពី Checkbox
+            const aiToolsChecked = Array.from(document.querySelectorAll('input[name="aiTools"]:checked')).map(cb => cb.value);
+
+            // បង្កើត Object ទិន្នន័យ
+            const formData = {
+                full_name: document.getElementById('fullName').value,
+                telegram: document.getElementById('telegram').value,
+                os_type: document.getElementById('osType').value,
+                coding_level: document.getElementById('codingLevel').value,
+                ai_level: document.getElementById('aiLevel').value,
+                git_vercel_level: document.getElementById('gitLevel').value,
+                ai_tools_used: aiToolsChecked
+            };
+
+            console.log("ទិន្នន័យដែលត្រៀមបញ្ជូនទៅ Supabase:", formData);
+
+            // ---------------------------------------------------------
+            // កូដសម្រាប់បញ្ជូនទៅ Supabase (សិក្ខាកាមត្រូវដោះ Comment ពេលរៀនដល់)
+            // ---------------------------------------------------------
+            /*
+            try {
+                const { data, error } = await supabase
+                    .from('trainees') // ឈ្មោះ Table ក្នុង Supabase
+                    .insert([formData]);
+
+                if (error) throw error;
+                alert('ចុះឈ្មោះបានជោគជ័យ! ទិន្នន័យបានចូលទៅ Supabase។');
+                document.getElementById('registrationForm').reset(); // លុបទិន្នន័យក្នុង Form ចោល
+            } catch (error) {
+                console.error('មានបញ្ហា:', error.message);
+                alert('បរាជ័យក្នុងការបញ្ជូនទិន្នន័យ៖ ' + error.message);
+            }
+            */
+            
+            // សម្រាប់ពេលនេះ បង្ហាញត្រឹម Alert សិន
+            alert('ទិន្នន័យត្រូវបានចាប់យកជោគជ័យ! សូមមើល Console (F12) ដើម្បីមើលទម្រង់ទិន្នន័យដែលត្រៀមបញ្ជូនទៅ Supabase។');
+            document.getElementById('registrationForm').reset();
+        });
+
+        // ==========================================
+        // ៣. ការបង្កើតក្រាបរបាយការណ៍ (Chart.js)
+        // ==========================================
+        const ctx = document.getElementById('knowledgeChart').getContext('2d');
+        
+        // ទិន្នន័យសាកល្បង (Mock Data)
+        const chartData = {
+            labels: ['មិនធ្លាប់សោះ/ដំបូង', 'កម្រិតមធ្យម', 'កម្រិតខ្ពស់'],
+            datasets: [
+                {
+                    label: 'ចំណេះដឹង AI',
+                    data: [5, 15, 8], // ចំនួនមនុស្ស
+                    backgroundColor: 'rgba(59, 130, 246, 0.6)', // ពណ៌ខៀវ
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'ចំណេះដឹង GitHub & Vercel',
+                    data: [12, 10, 6], // ចំនួនមនុស្ស
+                    backgroundColor: 'rgba(16, 185, 129, 0.6)', // ពណ៌បៃតង
+                    borderColor: 'rgba(16, 185, 129, 1)',
+                    borderWidth: 1
+                }
+            ]
+        };
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: chartData,
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'ចំនួនសិក្ខាកាម (នាក់)' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
